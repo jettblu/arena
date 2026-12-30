@@ -1,0 +1,1 @@
+Given a list of numbers produce a list where each index contains the index of the first subsequent, larger element from the original list. Zero if none. Must be done in linear time.
