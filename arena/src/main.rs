@@ -16,37 +16,13 @@ use ratatui::{
 };
 use arena::types;
 use arena::types::Selection;
+use arena::utils::io_helpers;
 
-
-
-fn get_local_bin_files() -> Result<Vec<(String, path::PathBuf)>> {
-    let bin_dir = path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join("bin");
-    let mut files = Vec::new();
-
-    let entries = fs::read_dir(&bin_dir)
-        .wrap_err_with(|| format!("Failed to read src/bin directory: {}", bin_dir.display()))?;
-
-    for entry in entries {
-        let entry = entry.wrap_err("Failed to read directory entry")?;
-        let path = entry.path();
-        if path.is_file() {
-            let name = entry
-                .file_name()
-                .into_string()
-                .ok()
-                .wrap_err_with(|| format!("Invalid UTF-8 file name at: {}", path.display()))?;
-
-            files.push((name, path));
-        }
-    }
-
-    Ok(files)
-}
 
 
 fn main() -> io::Result<()> {
     let mut program_options = Vec::new();
-    match get_local_bin_files() {
+    match io_helpers::get_local_bin_files() {
         Ok(paths) => {
             for path in paths{
                 program_options.push(types::Program{name:path.0, file_path: path.1})
